@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>吉原 TO DOリスト</title>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink:    #ff6b9d;
+      --rose:    #ff4f7b;
+      --coral:   #ff8c69;
+      --peach:   #ffb347;
+      --cream:   #fff8f0;
+      --soft:    #fff0f5;
+      --card:    #ffffff;
+      --text:    #3d1a2e;
+      --muted:   #b08090;
+      --border:  #ffd6e7;
+      --shadow:  rgba(255, 107, 157, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      background: var(--cream);
+      min-height: 100vh;
+      color: var(--text);
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,107,157,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(255,179,71,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255,140,105,0.07) 0%, transparent 70%);
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--rose) 0%, var(--pink) 50%, var(--coral) 100%);
+      padding: 32px 20px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .deco-top {
+      font-size: 1.1rem;
+      letter-spacing: 10px;
+      opacity: 0.6;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-weight: 900;
+      font-size: 2.4rem;
+      color: white;
+      text-shadow: 0 3px 14px rgba(0,0,0,0.15);
+      position: relative;
+      letter-spacing: 0.1em;
+    }
+
+    .header h1 .sub {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      opacity: 0.85;
+      margin-top: 6px;
+    }
+
+    .wave-wrap {
+      position: relative;
+      height: 48px;
+      margin-top: -2px;
+      overflow: hidden;
+    }
+
+    .wave-wrap svg {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      max-width: 680px;
+      margin: -28px auto 26px;
+      padding: 0 16px;
+    }
+
+    .stat-card {
+      flex: 1;
+      background: white;
+      border-radius: 18px;
+      padding: 16px 10px;
+      text-align: center;
+      box-shadow: 0 6px 24px var(--shadow);
+      border: 2px solid var(--border);
+      animation: popIn 0.45s cubic-bezier(.34,1.56,.64,1) both;
+    }
+
+    .stat-card:nth-child(2) { animation-delay: 0.09s; }
+    .stat-card:nth-child(3) { animation-delay: 0.18s; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.8) translateY(14px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .stat-num {
+      font-family: 'Nunito', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--rose), var(--coral));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .stat-num.overdue {
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px 60px;
+    }
+
+    .user-bar {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      animation: fadeUp 0.5s 0.3s both;
+    }
+
+    .user-bar strong { color: var(--rose); }
+
+    .room-chip {
+      display: inline-block;
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 2px 12px;
+      font-size: 0.75rem;
+      color: var(--pink);
+      margin-left: 8px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background: white;
+      border-radius: 22px;
+      padding: 22px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 24px var(--shadow);
+      border: 2px solid var(--border);
+      animation: fadeUp 0.5s both;
+    }
+
+    .section-card:nth-child(2) { animation-delay: 0.1s; }
+    .section-card:nth-child(3) { animation-delay: 0.2s; }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--rose);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .form-row { margin-bottom: 12px; }
+
+    .form-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 11px 15px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(255,107,157,0.15);
+      background: white;
+    }
+
+    textarea { resize: vertical; min-height: 72px; }
+
+    .priority-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .priority-label { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+
+    .priority-btn {
+      padding: 7px 18px;
+      border: none;
+      border-radius: 22px;
+      cursor: pointer;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .priority-btn:active { transform: scale(0.92); }
+    .priority-btn.high { background: linear-gradient(135deg, var(--rose), var(--pink)); color: white; box-shadow: 0 3px 10px rgba(255,79,123,0.35); }
+    .priority-btn.mid  { background: linear-gradient(135deg, #ff9f43, var(--peach)); color: white; box-shadow: 0 3px 10px rgba(255,159,67,0.3); }
+    .priority-btn.low  { background: linear-gradient(135deg, #55efc4, #00b894); color: white; box-shadow: 0 3px 10px rgba(0,184,148,0.3); }
+    .priority-btn.inactive { opacity: 0.3; box-shadow: none; }
+
+    .milestone-inputs { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .milestone-row { display: flex; gap: 8px; align-items: center; }
+    .milestone-row input { flex: 1; }
+
+    .del-ms {
+      padding: 9px 13px;
+      background: var(--soft);
+      color: var(--rose);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-family: 'Zen Maru Gothic', sans-serif;
+    }
+
+    .add-milestone-btn {
+      margin-top: 8px;
+      padding: 9px;
+      background: transparent;
+      border: 2px dashed var(--pink);
+      border-radius: 12px;
+      color: var(--pink);
+      cursor: pointer;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .add-milestone-btn:hover { background: var(--soft); }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--rose), var(--pink), var(--coral));
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      box-shadow: 0 5px 20px rgba(255,79,123,0.35);
+      transition: opacity 0.2s, transform 0.15s;
+      margin-top: 6px;
+    }
+    .submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .submit-btn:active { transform: translateY(0); }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 6px 16px;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      background: white;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--rose), var(--pink));
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 3px 12px var(--shadow);
+    }
+
+    .task-item {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: white;
+      transition: box-shadow 0.2s, transform 0.15s;
+      animation: slideIn 0.3s cubic-bezier(.34,1.56,.64,1) both;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-12px) scale(0.97); }
+      to   { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .task-item:hover { box-shadow: 0 6px 20px var(--shadow); transform: translateY(-2px); }
+    .task-item.done  { opacity: 0.48; }
+
+    .task-header { display: flex; align-items: flex-start; gap: 12px; }
+
+    .task-check {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 2.5px solid var(--pink);
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+      margin-top: 1px;
+    }
+    .task-check:hover { background: var(--soft); }
+    .task-check.checked {
+      background: linear-gradient(135deg, var(--rose), var(--pink));
+      border-color: transparent;
+    }
+    .task-check.checked::after { content: '✓'; color: white; font-size: 14px; font-weight: 900; }
+
+    .task-info { flex: 1; min-width: 0; }
+
+    .task-name {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+      word-break: break-word;
+    }
+    .task-name.done-text { text-decoration: line-through; color: #ccc; }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 22px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: white;
+    }
+    .badge.high { background: linear-gradient(135deg, var(--rose), var(--pink)); }
+    .badge.mid  { background: linear-gradient(135deg, #ff9f43, #e67e22); }
+    .badge.low  { background: linear-gradient(135deg, #55efc4, #00b894); }
+
+    .deadline-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--soft);
+      border-radius: 8px;
+      padding: 2px 9px;
+    }
+    .deadline-tag.overdue { background: #fff0f0; color: #e74c3c; font-weight: 700; }
+
+    .added-by { font-size: 0.73rem; color: #ddb0c0; }
+
+    .task-memo {
+      margin-top: 7px;
+      font-size: 0.82rem;
+      color: #c080a0;
+      white-space: pre-wrap;
+      padding: 7px 11px;
+      background: var(--soft);
+      border-radius: 8px;
+      border-left: 3px solid var(--border);
+    }
+
+    .task-milestones { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+
+    .ms-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .ms-check input[type="checkbox"] { width: auto; accent-color: var(--pink); }
+
+    .task-actions { display: flex; gap: 6px; margin-top: 10px; }
+
+    .del-btn {
+      padding: 5px 13px;
+      background: #fff0f5;
+      color: var(--rose);
+      border: 1.5px solid #ffd6e7;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .del-btn:hover { background: #ffe0ee; }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 32px 20px;
+      font-size: 0.9rem;
+    }
+
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(61,26,46,0.5);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal {
+      background: white;
+      border-radius: 26px;
+      padding: 36px 28px;
+      max-width: 420px;
+      width: 92%;
+      box-shadow: 0 24px 64px rgba(255,79,123,0.22);
+      border: 2.5px solid var(--border);
+      animation: popIn 0.32s cubic-bezier(.34,1.56,.64,1);
+    }
+
+    .modal-icon { font-size: 3rem; text-align: center; margin-bottom: 10px; }
+
+    .modal h2 {
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--rose);
+      margin-bottom: 6px;
+    }
+
+    .modal p {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .modal input { margin-bottom: 12px; }
+
+    .info-box {
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .info-box strong { color: var(--pink); }
+
+    .join-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--rose), var(--pink), var(--coral));
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(255,79,123,0.35);
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s;
+    }
+    .join-btn:hover { opacity: 0.9; }
+
+    @media (max-width: 480px) {
+      .header h1 { font-size: 1.8rem; }
+      .stats { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="deco-top">🌸 ✨ 🎀 ✨ 🌸</div>
+  <h1>
+    吉原
+    <span class="sub">TO DO リスト</span>
+  </h1>
+</div>
+<div class="wave-wrap">
+  <svg viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,48 C360,0 1080,0 1440,48 L1440,48 L0,48 Z" fill="#fff8f0"/>
+  </svg>
+</div>
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-num" id="totalCount">0</div>
+    <div class="stat-label">合計</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" id="doneCount">0</div>
+    <div class="stat-label">完了 ✅</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num overdue" id="overdueCount">0</div>
+    <div class="stat-label">期限切れ ⚡</div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="user-bar" id="userBar"></div>
+
+  <div class="section-card">
+    <div class="section-title">✏️ 新しいタスクを追加</div>
+
+    <div class="form-row">
+      <input type="text" id="taskName" placeholder="タスク名を入力...">
+    </div>
+
+    <div class="form-row">
+      <textarea id="taskMemo" placeholder="メモ・コメント（任意）"></textarea>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label">📅 締め切り</label>
+      <input type="date" id="taskDeadline">
+    </div>
+
+    <div class="form-row priority-row">
+      <span class="priority-label">優先度：</span>
+      <button class="priority-btn high" onclick="setPriority('high', this)">● 高</button>
+      <button class="priority-btn mid inactive" onclick="setPriority('mid', this)">● 中</button>
+      <button class="priority-btn low inactive" onclick="setPriority('low', this)">● 低</button>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label">📋 途中経過の確認日を追加（任意・複数OK）</label>
+      <div class="milestone-inputs" id="milestoneInputs"></div>
+      <button class="add-milestone-btn" onclick="addMilestoneInput()">＋ 確認日を追加</button>
+    </div>
+
+    <button class="submit-btn" onclick="addTask()">🌸 タスクを追加する</button>
+  </div>
+
+  <div class="section-card">
+    <div class="section-title">📋 タスク一覧</div>
+
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="setFilter('all', this)">すべて</button>
+      <button class="filter-btn" onclick="setFilter('active', this)">未完了</button>
+      <button class="filter-btn" onclick="setFilter('done', this)">完了</button>
+      <button class="filter-btn" onclick="setFilter('overdue', this)">期限切れ</button>
+    </div>
+
+    <div id="taskList"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <div class="modal-icon">🎀</div>
+    <h2>吉原へようこそ！</h2>
+    <p>名前を入力して、ルームに参加してください。</p>
+    <input type="text" id="inputName" placeholder="あなたの名前（例：田中）">
+    <input type="text" id="inputRoom" placeholder="ルームID（新規作成は空白でOK）">
+    <div class="info-box">
+      <strong>💡 ルームIDとは？</strong><br>
+      同じルームIDを入力すると複数人で同じToDoリストを共有できます。<br>
+      はじめて作る場合は空白のまま「参加する」を押してください。
+    </div>
+    <button class="join-btn" onclick="joinRoom()">参加する 🌸</button>
+  </div>
+</div>
+
+<script>
+  let userName = '';
+  let roomId = '';
+  let tasks = [];
+  let priority = 'high';
+  let currentFilter = 'all';
+
+  function storageKey() { return '吉原_v1_' + roomId; }
+
+  function loadTasks() {
+    try { tasks = JSON.parse(localStorage.getItem(storageKey())) || []; } catch { tasks = []; }
+  }
+
+  function saveTasks() {
+    localStorage.setItem(storageKey(), JSON.stringify(tasks));
+  }
+
+  function joinRoom() {
+    const n = document.getElementById('inputName').value.trim();
+    if (!n) { alert('名前を入力してください'); return; }
+    userName = n;
+    const r = document.getElementById('inputRoom').value.trim();
+    roomId = r || ('gb_' + Math.random().toString(36).substr(2, 6));
+    document.getElementById('loginModal').style.display = 'none';
+    document.getElementById('userBar').innerHTML =
+      '👤 <strong>' + esc(userName) + '</strong> さん <span class="room-chip">ルームID: ' + esc(roomId) + '</span>';
+    loadTasks();
+    renderTasks();
+    updateStats();
+  }
+
+  function setPriority(p, btn) {
+    priority = p;
+    document.querySelectorAll('.priority-btn').forEach(b => b.classList.add('inactive'));
+    btn.classList.remove('inactive');
+  }
+
+  function addMilestoneInput() {
+    const c = document.getElementById('milestoneInputs');
+    const row = document.createElement('div');
+    row.className = 'milestone-row';
+    row.innerHTML = '<input type="date"><button class="del-ms" onclick="this.parentElement.remove()">削除</button>';
+    c.appendChild(row);
+  }
+
+  function addTask() {
+    const name = document.getElementById('taskName').value.trim();
+    if (!name) { alert('タスク名を入力してください'); return; }
+
+    const milestones = [...document.querySelectorAll('#milestoneInputs input[type="date"]')]
+      .map(i => ({ date: i.value, done: false })).filter(m => m.date);
+
+    tasks.unshift({
+      id: Date.now(),
+      name,
+      memo: document.getElementById('taskMemo').value.trim(),
+      deadline: document.getElementById('taskDeadline').value,
+      priority,
+      milestones,
+      done: false,
+      addedBy: userName,
+      createdAt: new Date().toISOString()
+    });
+
+    saveTasks();
+    document.getElementById('taskName').value = '';
+    document.getElementById('taskMemo').value = '';
+    document.getElementById('taskDeadline').value = '';
+    document.getElementById('milestoneInputs').innerHTML = '';
+    priority = 'high';
+    document.querySelectorAll('.priority-btn').forEach((b, i) => b.classList.toggle('inactive', i !== 0));
+    renderTasks();
+    updateStats();
+  }
+
+  function toggleDone(id) {
+    const t = tasks.find(t => t.id === id);
+    if (t) { t.done = !t.done; saveTasks(); renderTasks(); updateStats(); }
+  }
+
+  function toggleMilestone(taskId, idx) {
+    const t = tasks.find(t => t.id === taskId);
+    if (t && t.milestones && t.milestones[idx] !== undefined) {
+      t.milestones[idx].done = !t.milestones[idx].done;
+      saveTasks(); renderTasks();
+    }
+  }
+
+  function deleteTask(id) {
+    if (!confirm('このタスクを削除しますか？')) return;
+    tasks = tasks.filter(t => t.id !== id);
+    saveTasks(); renderTasks(); updateStats();
+  }
+
+  function isOverdue(t) {
+    if (!t.deadline || t.done) return false;
+    return new Date(t.deadline) < new Date(new Date().toDateString());
+  }
+
+  function setFilter(f, btn) {
+    currentFilter = f;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTasks();
+  }
+
+  function getFiltered() {
+    return tasks.filter(t => {
+      if (currentFilter === 'active') return !t.done;
+      if (currentFilter === 'done') return t.done;
+      if (currentFilter === 'overdue') return isOverdue(t);
+      return true;
+    });
+  }
+
+  function renderTasks() {
+    const list = document.getElementById('taskList');
+    const filtered = getFiltered();
+
+    if (!filtered.length) {
+      list.innerHTML = '<div class="empty-msg">🌸 タスクはありません</div>';
+      return;
+    }
+
+    list.innerHTML = filtered.map((t, idx) => {
+      const overdue = isOverdue(t);
+      const pLabel = { high: '高', mid: '中', low: '低' }[t.priority] || '';
+
+      const msHtml = t.milestones && t.milestones.length ? '<div class="task-milestones">' +
+        t.milestones.map((m, i) =>
+          '<div class="ms-check"><input type="checkbox" ' + (m.done ? 'checked' : '') + ' onchange="toggleMilestone(' + t.id + ', ' + i + ')"><span style="' + (m.done ? 'text-decoration:line-through;opacity:0.5' : '') + '">確認日: ' + m.date + '</span></div>'
+        ).join('') + '</div>' : '';
+
+      return '<div class="task-item ' + (t.done ? 'done' : '') + '" style="animation-delay:' + (idx * 0.04) + 's">' +
+        '<div class="task-header">' +
+          '<div class="task-check ' + (t.done ? 'checked' : '') + '" onclick="toggleDone(' + t.id + ')"></div>' +
+          '<div class="task-info">' +
+            '<div class="task-name ' + (t.done ? 'done-text' : '') + '">' + esc(t.name) + '</div>' +
+            '<div class="task-meta">' +
+              '<span class="badge ' + t.priority + '">' + pLabel + '</span>' +
+              (t.deadline ? '<span class="deadline-tag ' + (overdue ? 'overdue' : '') + '">📅 ' + t.deadline + (overdue ? ' ⚡期限切れ' : '') + '</span>' : '') +
+              (t.addedBy ? '<span class="added-by">👤 ' + esc(t.addedBy) + '</span>' : '') +
+            '</div>' +
+            (t.memo ? '<div class="task-memo">' + esc(t.memo) + '</div>' : '') +
+            msHtml +
+          '</div>' +
+        '</div>' +
+        '<div class="task-actions"><button class="del-btn" onclick="deleteTask(' + t.id + ')">🗑 削除</button></div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function updateStats() {
+    document.getElementById('totalCount').textContent = tasks.length;
+    document.getElementById('doneCount').textContent = tasks.filter(t => t.done).length;
+    document.getElementById('overdueCount').textContent = tasks.filter(t => isOverdue(t)).length;
+  }
+
+  function esc(s) {
+    return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+</script>
+</body>
+</html>
